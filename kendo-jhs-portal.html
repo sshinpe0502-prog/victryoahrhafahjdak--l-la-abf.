@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="googlebot" content="noindex, nofollow, noarchive" />
+  <title>DOJO PORTAL — 金沢学院大学附属中学校 剣道部</title>
+  <style>
+    :root {
+      --bg-page: #f0f9f8;
+      --bg-page-soft: #f7fcfb;
+      --bg-card: #ffffff;
+      --bg-soft: #eef8f7;
+      --teal-deep: #0b4f6c;
+      --teal-main: #0f766e;
+      --teal-bright: #14b8a6;
+      --sky-accent: #0ea5e9;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+      --coral: #f97316;
+      --accent-pale: #fffbeb;
+      --text-main: #13313d;
+      --text-muted: #4b6b75;
+      --border: #c6e5e2;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+      --shadow: 0 8px 24px rgba(11, 79, 108, 0.09);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(20, 184, 166, 0.14), transparent 45%),
+        radial-gradient(circle at 92% 8%, rgba(245, 158, 11, 0.10), transparent 35%),
+        linear-gradient(180deg, var(--bg-page-soft) 0%, var(--bg-page) 100%);
+      color: var(--text-main);
+      font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Meiryo", system-ui, -apple-system, sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--teal-main); font-weight: 700; }
+    button, input, select, textarea { font: inherit; color: var(--text-main); }
+
+    .site-header {
+      background: linear-gradient(135deg, var(--teal-deep) 0%, var(--teal-main) 52%, var(--teal-bright) 100%);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold-light);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 22px rgba(11, 79, 108, 0.22);
+    }
+
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 420px; }
+
+    .emblem-box {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 0 0 3px rgba(11, 79, 108, 0.45), 0 0 18px rgba(253, 230, 138, 0.55);
+      background: radial-gradient(circle at 35% 30%, #2dd4bf, var(--teal-deep));
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .emblem-box img, .emblem-box svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .brand-eyebrow { font-size: 11px; letter-spacing: 0.16em; color: var(--gold-light); font-weight: 800; }
+    .brand-title { margin: 2px 0 4px; font-size: clamp(18px, 2.5vw, 26px); font-weight: 900; color: #ffffff; }
+    .status-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 12px; color: #e6fffa; }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 11px;
+      border: 1px solid rgba(253, 230, 138, 0.8);
+      background: rgba(11, 79, 108, 0.6);
+      color: var(--gold-light);
+    }
+
+    .pill.unlocked {
+      background: linear-gradient(180deg, #fef08a, var(--gold));
+      color: #422006;
+      border-color: #fef08a;
+    }
+
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .seg-toggle {
+      display: inline-flex;
+      background: rgba(11, 79, 108, 0.7);
+      padding: 4px;
+      border-radius: 12px;
+      border: 1px solid rgba(253, 230, 138, 0.75);
+    }
+
+    .seg-btn {
+      border: 0;
+      background: transparent;
+      color: #ecfeff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      min-height: 42px;
+    }
+
+    .seg-btn.active {
+      background: linear-gradient(180deg, #fef08a, var(--gold));
+      color: #422006;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border-radius: 10px;
+      padding: 10px 16px;
+      min-height: 42px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+    }
+
+    .btn-sm { padding: 5px 10px; min-height: 32px; font-size: 12px; border-radius: 8px; }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #fde68a 0%, #f59e0b 100%);
+      color: #422006;
+      border-color: #fef3c7;
+    }
+    .btn-teal {
+      background: linear-gradient(180deg, var(--teal-bright) 0%, var(--teal-main) 100%);
+      color: #ffffff;
+      border-color: var(--teal-deep);
+    }
+    .btn-outline { background: #ffffff; color: var(--teal-main); border-color: #99d5cf; }
+    .site-header .btn-outline {
+      background: rgba(11, 79, 108, 0.72);
+      color: var(--gold-light);
+      border-color: rgba(253, 230, 138, 0.75);
+    }
+    .btn-danger { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; }
+
+    .nav-wrap { background: var(--teal-deep); border-top: 1px solid rgba(255, 255, 255, 0.18); }
+    .nav-inner { max-width: 1240px; margin: 0 auto; padding: 0 14px; display: flex; gap: 4px; overflow-x: auto; }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      border: 0;
+      background: transparent;
+      color: #e0f2fe;
+      padding: 13px 15px;
+      min-height: 46px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      color: var(--gold-light);
+      background: rgba(20, 184, 166, 0.35);
+      border-bottom-color: var(--gold-light);
+    }
+    .tab-badge {
+      font-size: 10px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--gold-light);
+      color: #422006;
+      font-weight: 900;
+    }
+    .lock-icon { font-size: 13px; line-height: 1; }
+
+    .main-container { max-width: 1240px; margin: 0 auto; padding: 20px 16px 52px; display: grid; gap: 18px; }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .banner-notice {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      border-left: 5px solid var(--teal-bright);
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent-pale) 100%);
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      margin: 0;
+      font-size: clamp(18px, 2.2vw, 22px);
+      font-weight: 900;
+      color: var(--teal-deep);
+      border-left: 4px solid var(--coral);
+      padding-left: 12px;
+    }
+
+    .form-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 800; color: var(--teal-deep); }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #a7d7d2;
+      background: #ffffff;
+      font-size: 14px;
+    }
+    .row-flex { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+    .year-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 12px;
+      background: #ffffff;
+    }
+    .year-header {
+      background: linear-gradient(90deg, #e6f7f5 0%, #f5fcff 100%);
+      padding: 11px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--teal-deep);
+    }
+    .year-count {
+      background: var(--gold-light);
+      color: #422006;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .list-item {
+      padding: 14px 16px;
+      border-top: 1px solid #e2f1ef;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .embed-frame {
+      width: 100%;
+      min-height: 680px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+    .empty-box {
+      border: 2px dashed #99d5cf;
+      border-radius: var(--radius-md);
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      background: var(--bg-soft);
+    }
+
+    .matrix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      background: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      min-height: 48px;
+    }
+    .check-card input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--teal-main); flex-shrink: 0; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(11, 79, 108, 0.52);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 80;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 920px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-page);
+      border-radius: var(--radius-lg);
+      border: 3px solid var(--gold-light);
+      box-shadow: 0 24px 64px rgba(11, 79, 108, 0.30);
+    }
+    .modal-card.narrow { max-width: 460px; background: #ffffff; }
+    .modal-head {
+      background: linear-gradient(90deg, var(--teal-deep), var(--teal-main));
+      color: #ffffff;
+      padding: 14px 18px;
+      border-bottom: 2px solid var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+    .modal-body { padding: 18px; display: grid; gap: 14px; }
+    .advisor-section-card { background: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .advisor-section-title { margin: 0 0 12px; font-size: 15px; font-weight: 800; color: var(--teal-deep); }
+
+    .toast-wrap { position: fixed; right: 16px; bottom: 16px; z-index: 120; display: grid; gap: 8px; max-width: 380px; }
+    .toast {
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: var(--teal-deep);
+      color: #ffffff;
+      border: 1px solid var(--gold-light);
+      border-left: 5px solid var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .toast.error { background: var(--danger-bg); color: var(--danger); border-color: #fca5a5; border-left-color: #dc2626; }
+    .toast.success { background: var(--success-bg); color: var(--success); border-color: #86efac; border-left-color: #16a34a; }
+
+    .site-footer {
+      background: var(--teal-deep);
+      color: #e0f2fe;
+      border-top: 4px solid var(--gold-light);
+      padding: 16px 20px;
+      font-size: 12px;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .hidden { display: none !important; }
+
+    @media (max-width: 768px) {
+      .emblem-box { width: 60px; height: 60px; }
+      .matrix-grid { grid-template-columns: 1fr; }
+      .embed-frame { min-height: 480px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="emblem-box" id="headerEmblem"></div>
+        <div>
+          <div class="brand-eyebrow">DOJO PORTAL · JUNIOR HIGH SCHOOL KENDO CLUB</div>
+          <h1 class="brand-title">金沢学院大学附属中学校 剣道部</h1>
+          <div class="status-row">
+            <span id="roleStatusText">現在の表示：保護者モード</span>
+            <span id="modePill" class="pill">閲覧専用モード</span>
+            <span id="syncStatusText">同期：手動更新モード</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="manualRefresh()">最新を取得</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div class="seg-toggle">
+          <button type="button" id="btnRoleGuardian" class="seg-btn active" onclick="setRoleView('guardian')">保護者表示</button>
+          <button type="button" id="btnRoleStudent" class="seg-btn" onclick="setRoleView('student')">生徒表示</button>
+        </div>
+        <button type="button" id="btnAdvisorOpen" class="btn btn-gold" onclick="openAdvisorAuth()">顧問管理</button>
+        <button type="button" id="btnAdvisorLogout" class="btn btn-outline hidden" onclick="logoutAdvisor()">ロック（閲覧専用へ）</button>
+      </div>
+    </div>
+    <nav class="nav-wrap"><div id="navTabs" class="nav-inner"></div></nav>
+  </header>
+
+  <main class="main-container">
+    <section id="guardianSummaryBanner" class="card banner-notice hidden">
+      <div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#0f766e;">GUARDIAN ONLY · 🔏 パスコード保護</div>
+        <div style="font-size:16px;font-weight:800;color:#0b4f6c;">保護者向けお知らせ・その他資料</div>
+        <div id="guardianSummaryMeta" style="font-size:12px;color:#4b6b75;">最新情報を確認できます。</div>
+      </div>
+      <button type="button" class="btn btn-gold" onclick="selectTab('guardianNotice')">一覧を開く</button>
+    </section>
+    <div id="tabContent"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>金沢学院大学附属中学校 剣道部 ポータル（非公開・検索除外設定）</div>
+      <div id="footerSyncInfo">同期：手動更新モード</div>
+    </div>
+  </footer>
+
+  <!-- Passcode Modal -->
+  <div id="passcodeModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <strong id="passcodeTitle">🔏 パスコード認証</strong>
+        <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="closePasscodeModal()">閉じる</button>
+      </div>
+      <div class="modal-body">
+        <p id="passcodeDesc" style="margin:0;font-size:13px;color:var(--text-muted);"></p>
+        <div id="passcodeSetupNotice" class="hidden" style="padding:10px 12px;border-radius:10px;background:var(--accent-pale);border:1px solid var(--gold);font-size:12px;color:#422006;font-weight:700;">
+          パスコードが未設定です。初回設定として4文字以上のパスコードを登録してください。
+        </div>
+        <div class="field">
+          <label for="passcodeInput">パスコード</label>
+          <input id="passcodeInput" type="password" autocomplete="off" placeholder="パスコードを入力" />
+        </div>
+        <div id="passcodeConfirmField" class="field hidden">
+          <label for="passcodeConfirmInput">パスコード確認（初回設定）</label>
+          <input id="passcodeConfirmInput" type="password" autocomplete="new-password" placeholder="もう一度入力" />
+        </div>
+        <div class="row-flex" style="justify-content:space-between;">
+          <button type="button" class="btn btn-gold" onclick="submitPasscode()">解除</button>
+          <span style="font-size:11px;color:var(--text-muted);">SHA-256照合</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Advisor Modal -->
+  <div id="advisorModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>顧問管理（認証済み）</strong>
+        <div class="row-flex">
+          <button type="button" class="btn btn-danger" style="padding:6px 11px;font-size:12px;" onclick="logoutAdvisor()">ロック</button>
+          <button type="button" class="btn btn-outline" style="padding:6px 11px;font-size:12px;" onclick="closeAdvisorModal()">閉じる</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">保護者表示：表示するタブ・機能</h3>
+          <div id="guardianRoleMatrix" class="matrix-grid"></div>
+        </div>
+
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">生徒表示：表示するタブ・機能</h3>
+          <div id="studentRoleMatrix" class="matrix-grid"></div>
+        </div>
+
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">セクション別パスコード保護（有効／無効）</h3>
+          <div id="lockMatrix" class="matrix-grid"></div>
+        </div>
+
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">パスコード設定・変更</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="passcodeTargetSelect">対象</label>
+              <select id="passcodeTargetSelect">
+                <option value="advisor">顧問管理</option>
+                <option value="guardianNotice">🔏 保護者お知らせ</option>
+                <option value="studentNotice">🔏 部員向けお知らせ</option>
+                <option value="videos">🔏 試合動画</option>
+                <option value="trainingResults">🔏 トレーニング成果</option>
+                <option value="analytics">🔏 データ分析</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="newPasscodeInput">新しいパスコード（4文字以上）</label>
+              <input id="newPasscodeInput" type="password" autocomplete="new-password" placeholder="4文字以上" />
+            </div>
+          </div>
+          <div class="row-flex" style="margin-top:12px;">
+            <button type="button" class="btn btn-gold" onclick="updatePasscodeHash()">パスコードを更新（自動反映）</button>
+          </div>
+        </div>
+
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">部章（エンブレム）画像設定</h3>
+          <div class="row-flex">
+            <input id="emblemUrlInput" type="url" placeholder="https://... （画像URL）" style="flex:1;min-width:240px;padding:10px 12px;border-radius:9px;border:1px solid #a7d7d2;" />
+            <button type="button" class="btn btn-teal" onclick="saveEmblemUrl()">URLで反映</button>
+            <button type="button" class="btn btn-outline" onclick="resetEmblem()">初期部章に戻す</button>
+          </div>
+          <div class="row-flex" style="margin-top:10px;">
+            <label class="btn btn-outline" style="cursor:pointer;">
+              <span>ファイル選択（端末からアップロード）</span>
+              <input id="emblemFileInput" type="file" accept="image/*" onchange="handleEmblemFile(this)" style="display:none;" />
+            </label>
+          </div>
+        </div>
+
+        <div class="advisor-section-card">
+          <h3 class="advisor-section-title">GAS同期（編集時自動送信・競合チェック付き）</h3>
+          <div class="grid-2">
+            <div class="field">
+              <label for="gasExecUrlInput">GAS Webアプリ URL（/exec）</label>
+              <input id="gasExecUrlInput" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+            </div>
+            <div class="field">
+              <label for="gasTokenInput">書き込み用トークン（任意・端末内のみ保持）</label>
+              <input id="gasTokenInput" type="password" autocomplete="off" placeholder="GAS側と一致させる合言葉" />
+            </div>
+          </div>
+          <div class="row-flex" style="margin-top:12px;">
+            <button type="button" class="btn btn-teal" onclick="fetchFromGas({ showFeedback: true, force: true })">今すぐ取得</button>
+            <button type="button" class="btn btn-gold" onclick="pushToGas({ showFeedback: true, forceOverwrite: false })">今すぐ送信（全員へ共有）</button>
+            <span id="gasSyncStatus" style="font-size:12px;color:var(--text-muted);">状態：手動更新モード</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script>
+    const STORAGE_KEY = 'dojo_portal_kendo_jhs_auto_v2';
+    const DEFAULT_GAS_EXEC_URL = 'https://script.google.com/macros/s/AKfycbysFDh91luP0k_H6FQUpBPEPejVaSj5M4zUlRU6SoidqX0QMtyeCOxlGQtSpCeVdQv7ZQ/exec';
+    const YEAR_START = 2020;
+    const YEAR_END = 2050;
+    const DEFAULT_YEAR = 2026;
+
+    const SVG_EMBLEM = `
+      <svg viewBox="0 0 100 100" role="img" aria-label="中学校剣道部部章">
+        <circle cx="50" cy="50" r="46" fill="#0b4f6c" stroke="#fde68a" stroke-width="4"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#99f6e4" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M50 18 L56 46 L50 82 L44 46 Z" fill="#fde68a"/>
+        <path d="M22 44 Q50 54 78 44 L78 52 Q50 62 22 52 Z" fill="#5eead4"/>
+        <circle cx="50" cy="48" r="7" fill="#0b4f6c" stroke="#fde68a" stroke-width="2.5"/>
+      </svg>
+    `;
+
+    const TABS = [
+      { id: 'schedule', label: '年間予定表', badge: '' },
+      { id: 'expeditions', label: '遠征要項（PDF）', badge: '' },
+      { id: 'guardianNotice', label: 'お知らせ・その他資料', badge: '保護者限定', lockKey: 'guardianNotice' },
+      { id: 'studentNotice', label: '部員向けお知らせ', badge: '生徒限定', lockKey: 'studentNotice' },
+      { id: 'videos', label: '試合動画', badge: '', lockKey: 'videos' },
+      { id: 'trainingInput', label: 'トレーニング記録入力', badge: '' },
+      { id: 'trainingResults', label: 'トレーニング成果', badge: '要パスコード', lockKey: 'trainingResults' },
+      { id: 'attendance', label: '欠席・遅刻・早退・見学連絡', badge: '' },
+      { id: 'results', label: '試合結果入力', badge: '' },
+      { id: 'analytics', label: 'データ分析', badge: '', lockKey: 'analytics' },
+      { id: 'glory', label: '過去の栄光', badge: '' }
+    ];
+
+    const LOCKABLE_KEYS = [
+      { key: 'guardianNotice', label: '🔏 保護者お知らせ（パスコード保護）' },
+      { key: 'studentNotice', label: '🔏 部員向けお知らせ（パスコード保護）' },
+      { key: 'videos', label: '🔏 試合動画（パスコード保護）' },
+      { key: 'trainingResults', label: '🔏 トレーニング成果（パスコード保護）' },
+      { key: 'analytics', label: '🔏 データ分析（パスコード保護）' }
+    ];
+
+    function createDefaultState() {
+      return {
+        roleView: 'guardian',
+        activeTab: 'schedule',
+        emblemUrl: '',
+        updatedAt: '',
+        roleTabs: {
+          guardian: ['schedule', 'expeditions', 'guardianNotice', 'videos', 'trainingResults', 'attendance', 'glory'],
+          student: ['schedule', 'expeditions', 'studentNotice', 'videos', 'trainingInput', 'trainingResults', 'attendance', 'results', 'analytics', 'glory']
+        },
+        lockEnabled: {
+          guardianNotice: true,
+          studentNotice: true,
+          videos: true,
+          trainingResults: true,
+          analytics: true
+        },
+        passcodeHashes: {
+          advisor: '',
+          guardianNotice: '',
+          studentNotice: '',
+          videos: '',
+          trainingResults: '',
+          analytics: ''
+        },
+        gas: { execUrl: DEFAULT_GAS_EXEC_URL, writeToken: '', lastSyncText: '手動更新モード' },
+        schedule: { url: '', showSample: false },
+        trainingInputUrl: '',
+        trainingResultsUrl: '',
+        attendanceUrl: '',
+        resultsUrl: '',
+        analyticsUrl: '',
+        expeditions: [],
+        guardianNotices: [],
+        guardianMaterials: [],
+        studentNotices: [],
+        videos: [],
+        glory: []
+      };
+    }
+
+    let state = loadState();
+    let advisorUnlocked = false;
+    const sectionUnlocked = new Set();
+    let pendingUnlock = null;
+    let syncInFlight = false;
+    let autoPushTimer = null;
+
+    function loadState() {
+      const base = createDefaultState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return base;
+        const p = JSON.parse(raw);
+        const mergedGas = { ...base.gas, ...(p.gas || {}) };
+        mergedGas.execUrl = DEFAULT_GAS_EXEC_URL;
+        return {
+          ...base, ...p,
+          roleTabs: { ...base.roleTabs, ...(p.roleTabs || {}) },
+          lockEnabled: { ...base.lockEnabled, ...(p.lockEnabled || {}) },
+          passcodeHashes: { ...base.passcodeHashes, ...(p.passcodeHashes || {}) },
+          gas: mergedGas,
+          schedule: { ...base.schedule, ...(p.schedule || {}) }
+        };
+      } catch (_) {
+        return base;
+      }
+    }
+
+    function isUserEditing() {
+      if (advisorUnlocked) return true;
+      const active = document.activeElement;
+      if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return true;
+      return Boolean(document.querySelector('.modal-backdrop.open'));
+    }
+
+    function saveState(options = {}) {
+      const { syncRemote = false } = options;
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+      catch (_) { showToast('ブラウザ保存容量の上限に達しました。', 'error'); }
+
+      if (syncRemote && canEdit()) {
+        scheduleAutoPush();
+      }
+    }
+
+    function scheduleAutoPush() {
+      if (autoPushTimer) clearTimeout(autoPushTimer);
+      state.gas.lastSyncText = '自動送信待機中...';
+      updateSyncLabels();
+      autoPushTimer = setTimeout(() => {
+        autoPushTimer = null;
+        pushToGas({ showFeedback: false, forceOverwrite: false });
+      }, 900);
+    }
+
+    function updateSyncLabels() {
+      const syncLabel = `同期：${(state.gas && state.gas.lastSyncText) || '手動更新モード'}`;
+      const syncEl = document.getElementById('syncStatusText');
+      const footEl = document.getElementById('footerSyncInfo');
+      const modalEl = document.getElementById('gasSyncStatus');
+      if (syncEl) syncEl.textContent = syncLabel;
+      if (footEl) footEl.textContent = syncLabel;
+      if (modalEl) modalEl.textContent = `状態：${(state.gas && state.gas.lastSyncText) || '手動更新モード'}`;
+    }
+
+    function canEdit() { return advisorUnlocked; }
+
+    async function sha256Hex(text) {
+      if (window.crypto && crypto.subtle) {
+        const buf = new TextEncoder().encode(String(text || ''));
+        const hash = await crypto.subtle.digest('SHA-256', buf);
+        return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+      let h = 2166136261;
+      const s = String(text || '');
+      for (let i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0).toString(16).padStart(8, '0');
+    }
+
+    function escapeHtml(v) {
+      return String(v || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    function escapeAttr(v) { return escapeHtml(v).replace(/`/g, '&#96;'); }
+
+    function normalizeEmbedUrl(url) {
+      const t = String(url || '').trim();
+      if (!t) return '';
+      if (t.includes('/pubhtml') || t.includes('widget=true') || t.includes('embedded=true')) return t;
+      const sheetMatch = t.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+      if (sheetMatch) return `https://docs.google.com/spreadsheets/d/${sheetMatch[1]}/preview`;
+      const formMatch = t.match(/\/forms\/d\/e\/([a-zA-Z0-9-_]+)\/viewform/);
+      if (formMatch) return `https://docs.google.com/forms/d/e/${formMatch[1]}/viewform?embedded=true`;
+      return t;
+    }
+
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toastWrap');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => el.remove(), 4500);
+    }
+
+    function renderEmblem() {
+      const box = document.getElementById('headerEmblem');
+      if (!box) return;
+      const src = state.emblemUrl || '';
+      if (src && (/^https?:\/\//i.test(src) || /^data:image\/(png|jpeg|jpg|webp);base64,/i.test(src))) {
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = '中学校剣道部部章';
+        img.onerror = () => { box.innerHTML = SVG_EMBLEM; };
+        box.innerHTML = '';
+        box.appendChild(img);
+      } else {
+        box.innerHTML = SVG_EMBLEM;
+      }
+    }
+
+    function compressImageFile(file, maxSize, quality) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('read failed'));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('decode failed'));
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width || 1, img.height || 1));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setRoleView(role) {
+      state.roleView = role === 'student' ? 'student' : 'guardian';
+      const allowed = state.roleTabs[state.roleView] || [];
+      if (!allowed.includes(state.activeTab) && allowed.length) state.activeTab = allowed[0];
+      saveState({ syncRemote: false });
+      renderAll();
+    }
+
+    function selectTab(tabId) {
+      state.activeTab = tabId;
+      saveState({ syncRemote: false });
+      renderAll();
+    }
+
+    function openPasscodeModal(opts) {
+      pendingUnlock = opts;
+      document.getElementById('passcodeTitle').textContent = opts.title || '🔏 パスコード認証';
+      document.getElementById('passcodeDesc').textContent = opts.desc || '';
+      document.getElementById('passcodeInput').value = '';
+      document.getElementById('passcodeConfirmInput').value = '';
+      document.getElementById('passcodeSetupNotice').classList.toggle('hidden', !opts.isSetup);
+      document.getElementById('passcodeConfirmField').classList.toggle('hidden', !opts.isSetup);
+      document.getElementById('passcodeModal').classList.add('open');
+      setTimeout(() => document.getElementById('passcodeInput').focus(), 40);
+    }
+
+    function closePasscodeModal() {
+      pendingUnlock = null;
+      document.getElementById('passcodeModal').classList.remove('open');
+    }
+
+    async function submitPasscode() {
+      if (!pendingUnlock) return;
+      const p1 = document.getElementById('passcodeInput').value;
+      const p2 = document.getElementById('passcodeConfirmInput').value;
+      if (pendingUnlock.isSetup) {
+        if (p1.length < 4) return showToast('4文字以上で入力してください。', 'error');
+        if (p1 !== p2) return showToast('確認用パスコードが一致しません。', 'error');
+        state.passcodeHashes[pendingUnlock.target] = await sha256Hex(p1);
+        saveState({ syncRemote: canEdit() });
+        showToast('パスコードを登録しました。', 'success');
+      } else {
+        const expected = state.passcodeHashes[pendingUnlock.target];
+        if (expected && (await sha256Hex(p1)) !== expected) {
+          return showToast('パスコードが一致しません。', 'error');
+        }
+      }
+      const cb = pendingUnlock.onSuccess;
+      closePasscodeModal();
+      if (cb) cb();
+    }
+
+    function openAdvisorAuth() {
+      if (advisorUnlocked) return openAdvisorModal();
+      const hasHash = Boolean(state.passcodeHashes.advisor);
+      openPasscodeModal({
+        target: 'advisor',
+        isSetup: !hasHash,
+        title: hasHash ? '🔏 顧問管理認証' : '🔏 顧問パスコード初回設定',
+        desc: hasHash ? '顧問管理を開くにはパスコードを入力してください。' : '顧問管理用のパスコードを登録します。',
+        onSuccess: () => { advisorUnlocked = true; openAdvisorModal(); renderAll(); }
+      });
+    }
+
+    function openAdvisorModal() {
+      renderAdvisorMatrices();
+      document.getElementById('emblemUrlInput').value = state.emblemUrl || '';
+      document.getElementById('gasExecUrlInput').value = DEFAULT_GAS_EXEC_URL;
+      document.getElementById('gasTokenInput').value = state.gas.writeToken || '';
+      document.getElementById('gasSyncStatus').textContent = `状態：${state.gas.lastSyncText || '手動更新モード'}`;
+      document.getElementById('advisorModal').classList.add('open');
+    }
+
+    function closeAdvisorModal() { document.getElementById('advisorModal').classList.remove('open'); }
+    function logoutAdvisor() { advisorUnlocked = false; closeAdvisorModal(); renderAll(); showToast('閲覧専用モードに戻しました。'); }
+
+    function renderAdvisorMatrices() {
+      const makeBox = (checked, label, onChange) => {
+        const lbl = document.createElement('label');
+        lbl.className = 'check-card';
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.onchange = () => onChange(cb.checked);
+        lbl.append(cb, document.createTextNode(label));
+        return lbl;
+      };
+      const gWrap = document.getElementById('guardianRoleMatrix');
+      const sWrap = document.getElementById('studentRoleMatrix');
+      const lWrap = document.getElementById('lockMatrix');
+      gWrap.innerHTML = sWrap.innerHTML = lWrap.innerHTML = '';
+
+      TABS.forEach(t => {
+        gWrap.appendChild(makeBox((state.roleTabs.guardian || []).includes(t.id), t.label, checked => {
+          const arr = new Set(state.roleTabs.guardian || []);
+          checked ? arr.add(t.id) : arr.delete(t.id);
+          state.roleTabs.guardian = [...arr];
+          saveState({ syncRemote: true }); renderAll();
+        }));
+        sWrap.appendChild(makeBox((state.roleTabs.student || []).includes(t.id), t.label, checked => {
+          const arr = new Set(state.roleTabs.student || []);
+          checked ? arr.add(t.id) : arr.delete(t.id);
+          state.roleTabs.student = [...arr];
+          saveState({ syncRemote: true }); renderAll();
+        }));
+      });
+
+      LOCKABLE_KEYS.forEach(item => {
+        lWrap.appendChild(makeBox(Boolean(state.lockEnabled[item.key]), item.label, checked => {
+          state.lockEnabled[item.key] = checked;
+          saveState({ syncRemote: true }); renderAll();
+        }));
+      });
+    }
+
+    async function updatePasscodeHash() {
+      if (!canEdit()) return;
+      const target = document.getElementById('passcodeTargetSelect').value;
+      const val = document.getElementById('newPasscodeInput').value;
+      if (val.length < 4) return showToast('4文字以上で入力してください。', 'error');
+      state.passcodeHashes[target] = await sha256Hex(val);
+      document.getElementById('newPasscodeInput').value = '';
+      saveState({ syncRemote: true });
+      showToast('パスコードを更新しました（自動送信中）。', 'success');
+    }
+
+    function saveEmblemUrl() {
+      if (!canEdit()) return;
+      state.emblemUrl = document.getElementById('emblemUrlInput').value.trim();
+      saveState({ syncRemote: true }); renderEmblem(); showToast('部章URLを反映しました（自動送信中）。', 'success');
+    }
+
+    function resetEmblem() {
+      if (!canEdit()) return;
+      state.emblemUrl = '';
+      document.getElementById('emblemUrlInput').value = '';
+      saveState({ syncRemote: true }); renderEmblem(); showToast('初期部章に戻しました（自動送信中）。');
+    }
+
+    async function handleEmblemFile(input) {
+      if (!canEdit()) return;
+      const file = input.files && input.files[0];
+      if (!file) return;
+      try {
+        state.emblemUrl = await compressImageFile(file, 240, 0.78);
+        saveState({ syncRemote: true }); renderEmblem(); showToast('部章画像を反映しました（自動送信中）。', 'success');
+      } catch (_) { showToast('部章画像の読み込みに失敗しました。', 'error'); }
+    }
+
+    function fetchJsonp(execUrl, timeoutMs = 10000) {
+      return new Promise((resolve, reject) => {
+        const cb = '__dojoGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 10000);
+        const script = document.createElement('script');
+        const sep = execUrl.includes('?') ? '&' : '?';
+        let done = false;
+        const cleanup = () => { if (window[cb]) delete window[cb]; if (script.parentNode) script.parentNode.removeChild(script); };
+        const timer = setTimeout(() => { if (!done) { done = true; cleanup(); reject(new Error('JSONP_TIMEOUT')); } }, timeoutMs);
+        window[cb] = (data) => { if (!done) { done = true; clearTimeout(timer); cleanup(); resolve(data); } };
+        script.onerror = () => { if (!done) { done = true; clearTimeout(timer); cleanup(); reject(new Error('JSONP_SCRIPT_ERROR')); } };
+        script.src = `${execUrl}${sep}callback=${encodeURIComponent(cb)}&_t=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    async function readRemoteGasPayload(execUrl) {
+      let data = null;
+      let lastReason = '';
+      try {
+        const sep = execUrl.includes('?') ? '&' : '?';
+        const res = await fetch(`${execUrl}${sep}_t=${Date.now()}`, { cache: 'no-store', redirect: 'follow' });
+        if (!res.ok) throw new Error(`HTTP_${res.status}`);
+        data = JSON.parse(await res.text());
+      } catch (err) {
+        lastReason = err && err.message ? err.message : String(err);
+        try { data = await fetchJsonp(execUrl); }
+        catch (jsonpErr) { lastReason = `${lastReason} / ${jsonpErr && jsonpErr.message ? jsonpErr.message : jsonpErr}`; }
+      }
+      if (!data || data.ok !== true || !data.state || typeof data.state !== 'object') {
+        return { ok: false, reason: (data && data.error) ? String(data.error) : (lastReason || 'INVALID_PAYLOAD') };
+      }
+      return { ok: true, state: data.state, updatedAt: data.updatedAt || data.state.updatedAt || '' };
+    }
+
+    async function fetchFromGas(opts = {}) {
+      const { showFeedback = false, force = false } = opts;
+      if (syncInFlight) return false;
+      if (!force && isUserEditing()) {
+        if (showFeedback) showToast('編集中・入力中のため自動上書きをスキップしました。', 'info');
+        return false;
+      }
+
+      syncInFlight = true;
+      const inputEl = document.getElementById('gasExecUrlInput');
+      const execUrl = String((inputEl && inputEl.value.trim()) || DEFAULT_GAS_EXEC_URL).trim();
+      const res = await readRemoteGasPayload(execUrl);
+      syncInFlight = false;
+
+      if (!res.ok) {
+        state.gas.lastSyncText = `取得失敗（${res.reason}）`;
+        saveState({ syncRemote: false }); renderAll();
+        if (showFeedback) showToast(`GAS取得に失敗しました（${res.reason}）。`, 'error');
+        return false;
+      }
+
+      const base = createDefaultState();
+      const inc = res.state;
+      const prevToken = (state.gas && state.gas.writeToken) || '';
+      const prevTab = state.activeTab;
+      state = {
+        ...base, ...inc,
+        activeTab: prevTab || inc.activeTab || 'schedule',
+        roleTabs: { ...base.roleTabs, ...(inc.roleTabs || {}) },
+        lockEnabled: { ...base.lockEnabled, ...(inc.lockEnabled || {}) },
+        passcodeHashes: { ...base.passcodeHashes, ...(inc.passcodeHashes || {}) },
+        gas: {
+          ...base.gas,
+          ...(inc.gas || {}),
+          execUrl: DEFAULT_GAS_EXEC_URL,
+          writeToken: prevToken,
+          lastSyncText: `取得済み（${new Date().toLocaleTimeString('ja-JP')}）`
+        },
+        schedule: { ...base.schedule, ...(inc.schedule || {}) }
+      };
+      saveState({ syncRemote: false });
+      if (document.getElementById('advisorModal').classList.contains('open')) openAdvisorModal();
+      renderAll();
+      if (showFeedback) showToast('最新データを取得しました。', 'success');
+      return true;
+    }
+
+    function manualRefresh() {
+      if (isUserEditing() && !confirm('入力中・編集中の内容が破棄される可能性があります。最新データを取得しますか？')) {
+        return;
+      }
+      fetchFromGas({ showFeedback: true, force: true });
+    }
+
+    async function pushToGas(opts = {}) {
+      const { showFeedback = true, forceOverwrite = false } = opts;
+      const inputEl = document.getElementById('gasExecUrlInput');
+      const tokenEl = document.getElementById('gasTokenInput');
+      const execUrl = String((inputEl && inputEl.value.trim()) || DEFAULT_GAS_EXEC_URL).trim();
+      const token = tokenEl ? tokenEl.value : (state.gas.writeToken || '');
+      state.gas.execUrl = DEFAULT_GAS_EXEC_URL;
+      state.gas.writeToken = token;
+      saveState({ syncRemote: false });
+
+      const localUpdatedAt = state.updatedAt || '';
+      if (!forceOverwrite && localUpdatedAt) {
+        const remote = await readRemoteGasPayload(execUrl);
+        if (remote.ok && remote.updatedAt && remote.updatedAt !== localUpdatedAt) {
+          state.gas.lastSyncText = '競合検出（他端末で更新あり）';
+          saveState({ syncRemote: false });
+          updateSyncLabels();
+          const overwrite = confirm(
+            '別の端末・編集者によって最新データが更新されています。\n' +
+            '「OK」を押すと現在の内容で上書き送信し、「キャンセル」を押すと上書きを中止します（先に「今すぐ取得」で確認してください）。'
+          );
+          if (!overwrite) {
+            showToast('同時編集の競合を検知したため送信を中止しました。「今すぐ取得」で確認してください。', 'error');
+            return;
+          }
+        }
+      }
+
+      const prevUpdatedAt = state.updatedAt || '';
+      const sharedState = {
+        ...state,
+        gas: { execUrl: DEFAULT_GAS_EXEC_URL, lastSyncText: '共有済み' }
+      };
+
+      try {
+        await fetch(execUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'save', token, portalState: sharedState })
+        });
+        state.gas.lastSyncText = `送信済み・確認中（${new Date().toLocaleTimeString('ja-JP')}）`;
+        saveState({ syncRemote: false });
+        updateSyncLabels();
+        if (showFeedback) showToast('GASへ送信しました。反映を確認しています。', 'success');
+
+        setTimeout(async () => {
+          const remote = await readRemoteGasPayload(execUrl);
+          if (remote.ok && remote.updatedAt && remote.updatedAt !== prevUpdatedAt) {
+            state.updatedAt = remote.updatedAt;
+            state.gas.lastSyncText = `全員へ反映済み（${new Date().toLocaleTimeString('ja-JP')}）`;
+            saveState({ syncRemote: false });
+            updateSyncLabels();
+          }
+        }, 2200);
+      } catch (err) {
+        state.gas.lastSyncText = '送信エラー';
+        saveState({ syncRemote: false });
+        updateSyncLabels();
+        showToast(`GAS送信に失敗しました（${err && err.message ? err.message : err}）。`, 'error');
+      }
+    }
+
+    function yearOptionsHtml(selected = DEFAULT_YEAR) {
+      let out = '';
+      for (let y = YEAR_END; y >= YEAR_START; y--) {
+        out += `<option value="${y}" ${Number(selected) === y ? 'selected' : ''}>${y}年度</option>`;
+      }
+      return out;
+    }
+
+    function groupByYear(items) {
+      const map = new Map();
+      (items || []).forEach(item => {
+        const y = String(item.year || DEFAULT_YEAR);
+        if (!map.has(y)) map.set(y, []);
+        map.get(y).push(item);
+      });
+      return [...map.entries()].sort((a, b) => Number(b[0]) - Number(a[0]));
+    }
+
+    function addListItem(listKey, item) {
+      if (!canEdit()) return;
+      state[listKey] = [{ id: Date.now() + '_' + Math.random().toString(36).slice(2, 7), ...item }, ...(state[listKey] || [])];
+      saveState({ syncRemote: true }); renderAll(); showToast('追加しました（自動送信中）。', 'success');
+    }
+
+    function removeListItem(listKey, id) {
+      if (!canEdit()) return;
+      state[listKey] = (state[listKey] || []).filter(x => x.id !== id);
+      saveState({ syncRemote: true }); renderAll(); showToast('削除しました（自動送信中）。');
+    }
+
+    function renderLockedSection(lockKey, title) {
+      const hasHash = Boolean(state.passcodeHashes[lockKey]);
+      return `
+        <section class="card">
+          <div class="section-head"><h2 class="section-title">🔏 ${escapeHtml(title)}</h2></div>
+          <div class="empty-box">
+            <div style="font-size:36px;margin-bottom:8px;">🔏</div>
+            <p style="margin:0 0 12px;font-weight:800;color:var(--teal-deep);">このセクションはパスコードで保護されています。</p>
+            <button type="button" class="btn btn-gold" onclick="unlockSection('${lockKey}','${escapeAttr(title)}')">${hasHash ? 'パスコードを入力して表示' : '初回パスコードを設定して表示'}</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function unlockSection(lockKey, title) {
+      const hasHash = Boolean(state.passcodeHashes[lockKey]);
+      openPasscodeModal({
+        target: lockKey,
+        isSetup: !hasHash,
+        title: `🔏 ${title} — 認証`,
+        desc: hasHash ? 'パスコードを入力してください。' : '閲覧用パスコードを4文字以上で登録してください。',
+        onSuccess: () => { sectionUnlocked.add(lockKey); renderAll(); }
+      });
+    }
+
+    function renderEmbedTab(title, url, keyName, placeholderText) {
+      const normalized = normalizeEmbedUrl(url);
+      return `
+        <section class="card">
+          <div class="section-head">
+            <h2 class="section-title">${title}</h2>
+            ${normalized ? `<a class="btn btn-outline" href="${escapeAttr(normalized)}" target="_blank" rel="noopener">別タブで開く</a>` : ''}
+          </div>
+          ${canEdit() ? `
+            <div class="form-box">
+              <div class="row-flex">
+                <input id="embedInput_${keyName}" type="url" value="${escapeAttr(url || '')}" placeholder="${escapeAttr(placeholderText || 'Googleフォーム / スプレッドシートのURL')}" style="flex:1;min-width:240px;padding:10px 12px;border-radius:9px;border:1px solid #a7d7d2;" />
+                <button type="button" class="btn btn-gold" onclick="saveEmbedField('${keyName}')">URLを保存（自動反映）</button>
+              </div>
+            </div>
+          ` : ''}
+          ${normalized ? `<iframe class="embed-frame" src="${escapeAttr(normalized)}" loading="lazy"></iframe>` : `<div class="empty-box">URLが未設定です。顧問管理（編集モード）からURLを設定してください。</div>`}
+        </section>
+      `;
+    }
+
+    function saveEmbedField(keyName) {
+      if (!canEdit()) return;
+      const val = document.getElementById(`embedInput_${keyName}`).value.trim();
+      if (keyName === 'schedule') state.schedule.url = val;
+      else state[keyName] = val;
+      saveState({ syncRemote: true }); renderAll(); showToast('URLを保存しました（自動送信中）。', 'success');
+    }
+
+    function renderYearItems(listKey, items, renderRow) {
+      const groups = groupByYear(items);
+      if (!groups.length) return `<div class="empty-box">登録データはまだありません。</div>`;
+      return groups.map(([year, arr]) => `
+        <div class="year-group">
+          <div class="year-header"><span>${year}年度</span><span class="year-count">${arr.length}件</span></div>
+          ${arr.map(item => `<div class="list-item">${renderRow(item)}${canEdit() ? `<button type="button" class="btn btn-danger" onclick="removeListItem('${listKey}','${item.id}')">削除</button>` : ''}</div>`).join('')}
+        </div>
+      `).join('');
+    }
+
+    function renderTabContent() {
+      const tab = state.activeTab;
+      const tabMeta = TABS.find(t => t.id === tab) || TABS[0];
+      const lockKey = tabMeta.lockKey;
+      const isProtected = Boolean(lockKey && state.lockEnabled[lockKey]);
+
+      if (isProtected && !canEdit() && !sectionUnlocked.has(lockKey)) {
+        return renderLockedSection(lockKey, tabMeta.label || '');
+      }
+
+      if (tab === 'schedule') return renderEmbedTab('年間予定表', state.schedule.url, 'schedule', '年間予定表のスプレッドシートURL');
+      if (tab === 'trainingInput') return renderEmbedTab('トレーニング記録入力', state.trainingInputUrl, 'trainingInputUrl', 'トレーニング記録入力フォームのURL');
+      if (tab === 'trainingResults') return renderEmbedTab(`${isProtected ? '🔏 ' : ''}トレーニング成果`, state.trainingResultsUrl, 'trainingResultsUrl', 'トレーニング成果スプレッドシートのURL');
+      if (tab === 'attendance') return renderEmbedTab('欠席・遅刻・早退・見学連絡', state.attendanceUrl, 'attendanceUrl', '出欠連絡フォームのURL');
+      if (tab === 'results') return renderEmbedTab('試合結果入力', state.resultsUrl, 'resultsUrl', '試合結果入力フォームのURL');
+      if (tab === 'analytics') return renderEmbedTab(`${isProtected ? '🔏 ' : ''}データ分析`, state.analyticsUrl, 'analyticsUrl', 'データ分析スプレッドシートのURL');
+
+      if (tab === 'expeditions') {
+        return `
+          <section class="card">
+            <div class="section-head"><h2 class="section-title">遠征要項（PDF）</h2></div>
+            ${canEdit() ? `
+              <div class="form-box">
+                <div class="grid-4">
+                  <div class="field"><label>年度</label><select id="expYear">${yearOptionsHtml()}</select></div>
+                  <div class="field"><label>大会・遠征名</label><input id="expTitle" type="text" placeholder="例：加賀地区大会" /></div>
+                  <div class="field"><label>PDF / 資料URL</label><input id="expUrl" type="url" placeholder="https://..." /></div>
+                  <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addListItem('expeditions',{year:document.getElementById('expYear').value,title:document.getElementById('expTitle').value.trim(),url:document.getElementById('expUrl').value.trim()})">追加</button></div>
+                </div>
+              </div>
+            ` : ''}
+            ${renderYearItems('expeditions', state.expeditions, it => `<div><strong>${escapeHtml(it.title)}</strong>${it.url ? `<div><a href="${escapeAttr(it.url)}" target="_blank" rel="noopener">PDFを開く</a></div>` : ''}</div>`)}
+          </section>
+        `;
+      }
+
+      if (tab === 'guardianNotice') {
+        return `
+          <section class="card">
+            <div class="section-head"><h2 class="section-title">${isProtected ? '🔏 ' : ''}お知らせ・その他資料（保護者限定）</h2></div>
+            ${canEdit() ? `
+              <div class="form-box">
+                <div class="grid-4">
+                  <div class="field"><label>年度</label><select id="gnYear">${yearOptionsHtml()}</select></div>
+                  <div class="field"><label>件名</label><input id="gnTitle" type="text" /></div>
+                  <div class="field"><label>資料URL（任意）</label><input id="gnUrl" type="url" /></div>
+                  <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addListItem('guardianNotices',{year:document.getElementById('gnYear').value,title:document.getElementById('gnTitle').value.trim(),body:document.getElementById('gnBody').value.trim(),url:document.getElementById('gnUrl').value.trim()})">投稿</button></div>
+                </div>
+                <div class="field"><label>本文</label><textarea id="gnBody" rows="3"></textarea></div>
+              </div>
+            ` : ''}
+            ${renderYearItems('guardianNotices', state.guardianNotices, it => `<div><strong>${escapeHtml(it.title)}</strong><p style="margin:4px 0 0;white-space:pre-wrap;">${escapeHtml(it.body)}</p>${it.url ? `<a href="${escapeAttr(it.url)}" target="_blank" rel="noopener">資料リンク</a>` : ''}</div>`)}
+          </section>
+        `;
+      }
+
+      if (tab === 'studentNotice') {
+        return `
+          <section class="card">
+            <div class="section-head"><h2 class="section-title">${isProtected ? '🔏 ' : ''}部員向けお知らせ</h2></div>
+            ${canEdit() ? `
+              <div class="form-box">
+                <div class="grid-4">
+                  <div class="field"><label>年度</label><select id="snYear">${yearOptionsHtml()}</select></div>
+                  <div class="field"><label>件名</label><input id="snTitle" type="text" /></div>
+                  <div class="field" style="grid-column:span 2;"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addListItem('studentNotices',{year:document.getElementById('snYear').value,title:document.getElementById('snTitle').value.trim(),body:document.getElementById('snBody').value.trim()})">投稿</button></div>
+                </div>
+                <div class="field"><label>本文</label><textarea id="snBody" rows="3"></textarea></div>
+              </div>
+            ` : ''}
+            ${renderYearItems('studentNotices', state.studentNotices, it => `<div><strong>${escapeHtml(it.title)}</strong><p style="margin:4px 0 0;white-space:pre-wrap;">${escapeHtml(it.body)}</p></div>`)}
+          </section>
+        `;
+      }
+
+      if (tab === 'videos') {
+        return `
+          <section class="card">
+            <div class="section-head"><h2 class="section-title">${isProtected ? '🔏 ' : ''}試合動画</h2></div>
+            ${canEdit() ? `
+              <div class="form-box">
+                <div class="grid-4">
+                  <div class="field"><label>年度</label><select id="vidYear">${yearOptionsHtml()}</select></div>
+                  <div class="field"><label>動画タイトル</label><input id="vidTitle" type="text" /></div>
+                  <div class="field"><label>YouTube / 共有URL</label><input id="vidUrl" type="url" /></div>
+                  <div class="field"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addListItem('videos',{year:document.getElementById('vidYear').value,title:document.getElementById('vidTitle').value.trim(),url:document.getElementById('vidUrl').value.trim()})">追加</button></div>
+                </div>
+              </div>
+            ` : ''}
+            ${renderYearItems('videos', state.videos, it => `<div><strong>${escapeHtml(it.title)}</strong>${it.url ? `<div><a href="${escapeAttr(it.url)}" target="_blank" rel="noopener">動画を再生</a></div>` : ''}</div>`)}
+          </section>
+        `;
+      }
+
+      return `
+        <section class="card">
+          <div class="section-head"><h2 class="section-title">過去の栄光</h2></div>
+          ${canEdit() ? `
+            <div class="form-box">
+              <div class="grid-4">
+                <div class="field"><label>年度</label><select id="glYear">${yearOptionsHtml()}</select></div>
+                <div class="field"><label>大会名・成績</label><input id="glTitle" type="text" /></div>
+                <div class="field" style="grid-column:span 2;"><label>&nbsp;</label><button type="button" class="btn btn-gold" onclick="addListItem('glory',{year:document.getElementById('glYear').value,title:document.getElementById('glTitle').value.trim(),note:document.getElementById('glNote').value.trim()})">追加</button></div>
+              </div>
+              <div class="field"><label>補足</label><input id="glNote" type="text" /></div>
+            </div>
+          ` : ''}
+          ${renderYearItems('glory', state.glory, it => `<div><strong>${escapeHtml(it.title)}</strong>${it.note ? `<div style="font-size:13px;color:var(--text-muted);">${escapeHtml(it.note)}</div>` : ''}</div>`)}
+        </section>
+      `;
+    }
+
+    function renderAll() {
+      try {
+        renderEmblem();
+        document.getElementById('btnRoleGuardian').classList.toggle('active', state.roleView === 'guardian');
+        document.getElementById('btnRoleStudent').classList.toggle('active', state.roleView === 'student');
+        document.getElementById('roleStatusText').textContent = `現在の表示：${state.roleView === 'student' ? '生徒モード' : '保護者モード'}`;
+
+        const pill = document.getElementById('modePill');
+        pill.textContent = advisorUnlocked ? '顧問編集モード' : '閲覧専用モード';
+        pill.classList.toggle('unlocked', advisorUnlocked);
+        document.getElementById('btnAdvisorLogout').classList.toggle('hidden', !advisorUnlocked);
+
+        updateSyncLabels();
+
+        const allowedIds = (state.roleTabs && state.roleTabs[state.roleView]) || TABS.map(t => t.id);
+        const visibleTabs = TABS.filter(t => allowedIds.includes(t.id) || canEdit());
+        if (!visibleTabs.some(t => t.id === state.activeTab) && visibleTabs.length) {
+          state.activeTab = visibleTabs[0].id;
+        }
+
+        document.getElementById('navTabs').innerHTML = visibleTabs.map(t => {
+          const isLocked = Boolean(t.lockKey && state.lockEnabled && state.lockEnabled[t.lockKey]);
+          return `
+            <button type="button" class="tab-btn ${state.activeTab === t.id ? 'active' : ''}" onclick="selectTab('${t.id}')">
+              ${isLocked ? '<span class="lock-icon" aria-label="パスコード保護">🔏</span>' : ''}
+              ${escapeHtml(t.label)}
+              ${t.badge ? `<span class="tab-badge">${escapeHtml(t.badge)}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        const banner = document.getElementById('guardianSummaryBanner');
+        banner.classList.toggle('hidden', state.roleView !== 'guardian');
+        document.getElementById('guardianSummaryMeta').textContent =
+          `登録お知らせ：${(state.guardianNotices || []).length}件 ／ 資料：${(state.guardianMaterials || []).length}件`;
+
+        document.getElementById('tabContent').innerHTML = renderTabContent();
+      } catch (err) {
+        const tc = document.getElementById('tabContent');
+        if (tc) {
+          tc.innerHTML = `<section class="card"><div class="empty-box">表示処理でエラーが発生しました：${escapeHtml(err && err.message ? err.message : err)}</div></section>`;
+        }
+      }
+    }
+
+    // 起動時とタブ再表示時のみ取得（60秒ごとの自動更新は廃止）
+    renderAll();
+    fetchFromGas({ showFeedback: false, force: false });
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') fetchFromGas({ showFeedback: false, force: false });
+    });
+  </script>
+</body>
+</html>
